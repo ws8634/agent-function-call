@@ -1,0 +1,25 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "functioncall-core"
+version = "0.1.0"
+description = "结构化工具调用核心逻辑 - FunctionCall 格式解析、参数校验与工具路由"
+requires-python = ">=3.11"
+dependencies = [
+    "jsonschema>=4.21.0,<5",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0,<9",
+    "pytest-cov>=4.1.0,<5",
+]
+
+[project.scripts]
+fc-demo = "functioncall_core.cli:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
